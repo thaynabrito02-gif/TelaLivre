@@ -1,95 +1,207 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TelaLivre — Compartilhe sua tela</title>
-<meta name="description" content="Salas rápidas para compartilhar telas com amigos. Sem microfone e sem cadastro.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TelaLivre — Sala</title>
+<meta name="description" content="Compartilhe sua tela com amigos, assista e converse sem microfone.">
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#090d16;--panel:#111827;--panel2:#182235;--line:#27364d;--text:#eef4ff;--muted:#9eacc2;--blue:#548bff;--green:#35d39a;--red:#ff6377}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3157 0,transparent 55%),var(--bg);color:var(--text);font:15px Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
-header{height:72px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1180px)/2))}
-.logo{font-size:21px;font-weight:800;letter-spacing:-.7px}.logo span{color:var(--blue)}.status{font-size:12px;color:var(--muted)}
-main{max-width:1180px;margin:50px auto;padding:0 22px}.hero{text-align:center;margin-bottom:34px}.eyebrow{color:#8db2ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,52px);margin:12px 0;letter-spacing:-2px}.hero p{color:var(--muted);max-width:580px;margin:auto;line-height:1.6}
-.panel{background:linear-gradient(145deg,#141f32,#0f1725);border:1px solid var(--line);border-radius:22px;padding:26px;max-width:760px;margin:0 auto;box-shadow:0 24px 70px #0005}
-.row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:190px}label{display:block;color:var(--muted);font-size:12px;margin:0 0 8px}input{width:100%;padding:14px 15px;background:#090f1b;border:1px solid var(--line);border-radius:12px;color:white;font:inherit;outline:none}input:focus{border-color:var(--blue)}
-button{border:0;border-radius:12px;padding:14px 18px;font:700 14px inherit;cursor:pointer;color:white;background:var(--blue);transition:.15s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button.secondary{background:#24334b;border:1px solid #354967}button.danger{background:#8d3042}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.hint{font-size:12px;color:var(--muted);line-height:1.55;margin-top:17px}
-#room{display:none}.roomhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.roomcode{font-weight:800;letter-spacing:2px;color:#a9c4ff}.tools{display:flex;gap:9px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.tile{background:#070c14;border:1px solid var(--line);border-radius:15px;overflow:hidden;min-height:190px;position:relative}.tile video{width:100%;height:100%;min-height:190px;object-fit:contain;background:#05080e}.tile .name{position:absolute;left:10px;top:10px;background:#000a;padding:6px 9px;border-radius:8px;font-size:12px}.empty{padding:45px 18px;text-align:center;color:var(--muted);border:1px dashed #40516a;border-radius:15px;grid-column:1/-1}.people{margin-top:18px;color:var(--muted);font-size:13px}.notice{margin:18px auto 0;max-width:760px;color:var(--muted);font-size:11px;line-height:1.6;text-align:center}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#23344e;padding:12px 18px;border-radius:12px;display:none;z-index:10}
-@media(max-width:600px){main{margin:30px auto}.panel{padding:19px}.hero h1{letter-spacing:-1px}header{height:60px}}
+:root{color-scheme:dark;--bg:#080b12;--panel:#111827;--panel2:#172235;--line:#28374f;--text:#f3f6fc;--muted:#99a8bd;--blue:#568cff;--green:#35d39a;--red:#e05268}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{border:0;border-radius:11px;padding:11px 15px;color:#fff;background:var(--blue);font-weight:700;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:#24334b;border:1px solid #354967}button.danger{background:#8d3042}button:disabled{opacity:.5;cursor:not-allowed}
+header{height:64px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#0b101a}
+.logo{font-size:20px;font-weight:900}.logo span{color:var(--blue)}.status{color:var(--muted);font-size:12px}
+#lobby{max-width:850px;margin:80px auto;padding:0 22px}.hero{text-align:center;margin-bottom:30px}.eyebrow{color:#8db2ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(36px,5vw,58px);letter-spacing:-2.5px;margin:12px 0}.hero p{color:var(--muted);line-height:1.6;max-width:620px;margin:auto}
+.card{background:linear-gradient(145deg,#141f32,#0f1725);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 25px 80px #0006}.row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:220px}label{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#080e18;color:#fff;outline:none}input:focus{border-color:var(--blue)}.actions{display:flex;gap:10px;margin-top:15px}.hint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:16px}
+#room{display:none;height:calc(100vh - 64px);overflow:hidden}.roombar{height:64px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px;background:#0d1420}.roomtitle{display:flex;align-items:center;gap:12px}.roomname{font-weight:800}.badge{font-size:11px;padding:5px 8px;border-radius:7px;background:#20314a;color:#9fc0ff}.hostbadge{background:#173f36;color:#72e4bc}.roomtools{display:flex;gap:8px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;height:calc(100% - 64px)}.mainarea{min-width:0;display:flex;flex-direction:column;background:#060910}.screenarea{flex:1;overflow:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:16px}.tile{position:relative;background:#020409;border:1px solid #24324a;border-radius:14px;overflow:hidden;min-height:300px;aspect-ratio:16/9;box-shadow:0 14px 40px #0007}.tile video{display:block;width:100%;height:100%;object-fit:contain;background:#020409}.tile .label{position:absolute;left:12px;top:12px;padding:7px 10px;background:#000b;border:1px solid #fff1;border-radius:8px;font-size:12px}.empty{min-height:55vh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);border:1px dashed #34435b;border-radius:15px;padding:30px}.watchbar{height:42px;padding:0 16px;color:var(--muted);font-size:12px;border-top:1px solid #ffffff0b;display:flex;align-items:center}
+.chat{border-left:1px solid #ffffff12;background:#0d1420;display:flex;flex-direction:column;min-width:0}.chathead{height:55px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:800}.chatbody{flex:1;overflow:auto;padding:14px}.msg{margin-bottom:12px}.msg .who{font-size:11px;color:#82aaff;margin-bottom:3px;font-weight:800}.msg .txt{color:#dbe3f1;line-height:1.4;word-break:break-word}.system{color:#78889f;font-size:11px;text-align:center;margin:10px 0}.chatinput{padding:12px;border-top:1px solid #ffffff10;display:flex;gap:8px}.chatinput input{padding:11px}.chatinput button{padding:10px 13px}
+.chat.min{width:48px}.chat.min .chathead{height:100%;writing-mode:vertical-rl;justify-content:center;gap:14px}.chat.min .chathead button{transform:rotate(90deg)}.chat.min .chatbody,.chat.min .chatinput{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#253653;padding:12px 18px;border-radius:10px;display:none;z-index:50;box-shadow:0 10px 30px #0008}
+@media(max-width:850px){.layout{grid-template-columns:1fr;height:auto;overflow:auto}.room{height:auto}.chat{height:310px;border-left:0;border-top:1px solid #ffffff12}.grid{grid-template-columns:1fr}.tile{min-height:220px}.roombar{height:auto;min-height:64px;padding:10px;align-items:flex-start}.roomtools{justify-content:flex-end}.status{display:none}}
 </style>
 </head>
 <body>
 <header><div class="logo">Tela<span>Livre</span></div><div class="status">● Salas temporárias · sem microfone</div></header>
-<main>
-<section class="hero"><div class="eyebrow">Compartilhe sem complicação</div><h1>Sua tela. Sua sala. <span style="color:#75a3ff">Seus amigos.</span></h1><p>Crie uma sala, envie o código e compartilhe sua tela com o grupo. Sem conta e sem pedir acesso ao microfone.</p></section>
-<section class="panel" id="lobby">
-<div class="row"><div class="field"><label>SEU APELIDO</label><input id="nick" maxlength="24" placeholder="Como quer aparecer?"></div><div class="field"><label>CÓDIGO DA SALA</label><input id="code" maxlength="12" placeholder="Ex.: LUA7K2" style="text-transform:uppercase"></div></div>
-<div class="actions"><button id="create">＋ Criar sala</button><button class="secondary" id="join">Entrar na sala</button></div>
-<div class="hint">Ao compartilhar, escolha a janela ou tela e marque “Compartilhar áudio” se o navegador oferecer essa opção. O TelaLivre não solicita microfone.</div>
+
+<section id="lobby">
+ <div class="hero"><div class="eyebrow">Compartilhe sem complicação</div><h1>Sua tela. Sua sala. <span style="color:#75a3ff">Seus amigos.</span></h1><p>Crie uma sala para transmitir sua tela ou entre em uma sala para assistir. Converse pelo chat sem usar microfone.</p></div>
+ <div class="card">
+  <div class="row">
+   <div class="field"><label>SEU APELIDO</label><input id="nick" maxlength="24" placeholder="Como quer aparecer?"></div>
+   <div class="field"><label>CÓDIGO DA SALA</label><input id="code" maxlength="12" placeholder="Ex.: LUA7K2" style="text-transform:uppercase"></div>
+  </div>
+  <div class="actions"><button id="create">＋ Criar sala</button><button class="secondary" id="join">Entrar para assistir</button></div>
+  <div class="hint">O TelaLivre não solicita microfone. Ao transmitir, o navegador pode oferecer a opção de compartilhar o áudio do sistema.</div>
+ </div>
 </section>
-<section class="panel" id="room">
-<div class="roomhead"><div><div style="font-size:12px;color:var(--muted)">SALA</div><div class="roomcode" id="roomLabel"></div></div><div class="tools"><button id="copy" class="secondary">Copiar convite</button><button id="share">Compartilhar tela</button><button id="record" class="secondary">● Gravar localmente</button><button id="leave" class="danger">Sair</button></div></div>
-<div class="grid" id="screens"><div class="empty">Ainda não há telas compartilhadas.<br>Quando alguém compartilhar, aparecerá aqui.</div></div>
-<div class="people" id="people">Conectando...</div>
+
+<section id="room">
+ <div class="roombar">
+  <div class="roomtitle"><div><div style="font-size:10px;color:var(--muted)">SALA</div><div class="roomname" id="roomLabel"></div></div><span class="badge" id="roleBadge"></span></div>
+  <div class="roomtools">
+   <button class="secondary" id="copy">Copiar convite</button>
+   <button id="share" style="display:none">Compartilhar tela</button>
+   <button class="secondary" id="record" style="display:none">● Gravar</button>
+   <button class="danger" id="leave">Sair</button>
+  </div>
+ </div>
+ <div class="layout">
+  <div class="mainarea">
+   <div class="screenarea"><div class="grid" id="screens"><div class="empty">Nenhuma tela sendo transmitida.<br><br>Quando o criador compartilhar, a transmissão aparecerá aqui.</div></div></div>
+   <div class="watchbar" id="watchbar">Conectando à sala...</div>
+  </div>
+  <aside class="chat" id="chat">
+   <div class="chathead"><span>💬 Chat da sala</span><button class="secondary" id="minChat" title="Minimizar chat">−</button></div>
+   <div class="chatbody" id="chatbody"><div class="system">As mensagens não são salvas no servidor.</div></div>
+   <form class="chatinput" id="chatform"><input id="chattext" maxlength="500" placeholder="Digite uma mensagem..."><button>Enviar</button></form>
+  </aside>
+ </div>
 </section>
-<div class="notice">O áudio do sistema depende do navegador, dispositivo e opção marcada na janela de compartilhamento. O app não captura microfone. A conexão de vídeo é ponto a ponto; o serviço público de sinalização PeerJS ajuda os navegadores a se encontrarem. Não há gravação no servidor. Gravações iniciadas aqui ficam no seu dispositivo.</div>
-</main><div class="toast" id="toast"></div>
+<div class="toast" id="toast"></div>
+
 <script>
-const $=id=>document.getElementById(id);let peer=null,hostConn=null,room='',nickname='',isHost=false,participants=new Map(),calls=new Map(),localStream=null,recorder=null,recordChunks=[],recordStream=null;
-const show=(m)=>{const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)};
-const safe=s=>String(s).replace(/[^a-z0-9]/gi,'').toUpperCase().slice(0,10);
+const $=id=>document.getElementById(id);
+let peer=null,hostConn=null,room='',nickname='',isHost=false;
+let participants=new Map(),calls=new Map(),localStream=null,recorder=null,recordChunks=[];
+
+const show=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(show.t);show.t=setTimeout(()=>t.style.display='none',2800)};
+const safe=s=>String(s||'').replace(/[^a-z0-9]/gi,'').toUpperCase().slice(0,10);
 const hostId=code=>'tlhost'+code.toLowerCase();
-function sendHost(msg){if(isHost){handleHostMessage(peer.id,msg);return}if(hostConn&&hostConn.open)hostConn.send(msg)}
-function broadcast(msg,except){if(!isHost)return;for(const [id,c] of participants)if(id!==except&&c.open)c.send(msg)}
-function roster(){const list=[{id:peer.id,nickname}];for(const [id,p] of participants)list.push({id,nickname:p.nickname||'Participante'});return list}
-function updatePeople(){const names=roster().map(p=>p.nickname);$('people').textContent=names.length+' participante(s): '+names.join(', ')}
-function renderEmpty(){if(!$('screens').children.length)$('screens').innerHTML='<div class="empty">Ainda não há telas compartilhadas.<br>Quando alguém compartilhar, aparecerá aqui.</div>'}
-function addTile(id,name,stream){let tile=document.getElementById('tile-'+id);if(!tile){tile=document.createElement('div');tile.className='tile';tile.id='tile-'+id;const v=document.createElement('video');v.autoplay=true;v.playsInline=true;v.controls=true;const tag=document.createElement('div');tag.className='name';tag.textContent=name;tile.append(v,tag);$('screens').querySelector('.empty')?.remove();$('screens').append(tile)}tile.querySelector('video').srcObject=stream;tile.querySelector('.name').textContent=name}
+
+function roster(){return [{id:peer.id,nickname},...Array.from(participants.entries()).map(([id,p])=>({id,nickname:p.nickname||'Participante'}))]}
+function updatePeople(){ $('watchbar').textContent=roster().length+' participante(s) na sala · '+(isHost?'Você é o criador da sala':'Você está assistindo'); }
+function renderEmpty(){if(!$('screens').children.length)$('screens').innerHTML='<div class="empty">Nenhuma tela sendo transmitida.<br><br>Quando o criador compartilhar, a transmissão aparecerá aqui.</div>'}
+function addTile(id,name,stream){
+ let tile=document.getElementById('tile-'+id);
+ if(!tile){tile=document.createElement('div');tile.className='tile';tile.id='tile-'+id;const v=document.createElement('video');v.autoplay=true;v.playsInline=true;v.controls=true;const l=document.createElement('div');l.className='label';tile.append(v,l);$('screens').querySelector('.empty')?.remove();$('screens').append(tile)}
+ tile.querySelector('video').srcObject=stream;tile.querySelector('.label').textContent=name||'Compartilhando tela';
+}
 function removeTile(id){document.getElementById('tile-'+id)?.remove();renderEmpty()}
-function announce(msg){sendHost(msg)}
+
+function sendHost(msg){if(isHost)handleHostMessage(peer.id,msg);else if(hostConn?.open)hostConn.send(msg)}
+function broadcast(msg,except){if(!isHost)return;for(const [id,p] of participants)if(id!==except&&p.conn?.open)p.conn.send(msg)}
+function sendTo(id,msg){const p=participants.get(id);if(p?.conn?.open)p.conn.send(msg)}
+
 function handleHostMessage(from,msg){
  if(!isHost)return;
- if(msg.type==='hello'){participants.set(from,{conn:participants.get(from)?.conn,nickname:msg.nickname||'Participante'});const c=participants.get(from).conn;c?.send({type:'roster',list:roster()});broadcast({type:'roster',list:roster()},from);updatePeople()}
- if(msg.type==='share-start'){connectMedia(from,participants.get(from)?.nickname||'Participante');broadcast({...msg,owner:from,nickname:participants.get(from)?.nickname||'Participante'},from)}
- if(msg.type==='share-stop'){calls.get(from)?.close();calls.delete(from);removeTile(from);broadcast({...msg,owner:from},from)}
- if(msg.type==='bye'){participants.delete(from);broadcast({type:'roster',list:roster()});broadcast({type:'share-stop',owner:from});updatePeople()}
+ if(msg.type==='hello'){
+  const old=participants.get(from)||{};participants.set(from,{conn:old.conn,nickname:msg.nickname||'Participante'});
+  const p=participants.get(from);p.conn?.send({type:'roster',list:roster(),streams:[]});
+  broadcast({type:'roster',list:roster()},from);updatePeople();
+  addSystem(msg.nickname+' entrou na sala.');
+ }
+ if(msg.type==='chat'){broadcast({type:'chat',nickname:participants.get(from)?.nickname||'Participante',text:msg.text});addMessage(participants.get(from)?.nickname||'Participante',msg.text)}
+ if(msg.type==='bye'){const name=participants.get(from)?.nickname||'Participante';participants.delete(from);broadcast({type:'roster',list:roster()});broadcast({type:'share-stop',owner:from});removeTile(from);updatePeople();addSystem(name+' saiu da sala.')}
 }
+
 function handleSignal(msg){
- if(msg.type==='roster'){msg.list.forEach(p=>{if(p.id!==peer.id)participants.set(p.id,{nickname:p.nickname})});updatePeople();msg.list.forEach(p=>{if(p.id!==peer.id&&p.id!==hostId(room))connectMedia(p.id)});}
- if(msg.type==='share-start'){if(msg.owner!==peer.id)connectMedia(msg.owner,msg.nickname)}
+ if(msg.type==='roster'){
+  msg.list.forEach(p=>{if(p.id!==peer.id)participants.set(p.id,{nickname:p.nickname})});
+  updatePeople();
+  // If the creator is already transmitting, the new viewer asks for the stream.
+  msg.list.filter(p=>p.id!==peer.id).forEach(p=>{if(p.id===hostId(room))requestStream()});
+ }
+ if(msg.type==='share-start'){if(msg.owner!==peer.id)connectToStream(msg.owner,msg.nickname||'Criador')}
  if(msg.type==='share-stop'){calls.get(msg.owner)?.close();calls.delete(msg.owner);removeTile(msg.owner)}
+ if(msg.type==='chat')addMessage(msg.nickname,msg.text)
+ if(msg.type==='host-closed'){show('O criador encerrou a sala.');leaveRoom(false)}
 }
-function connectMedia(id,name='Participante'){
- if(!peer||!id||id===peer.id||calls.has(id))return;
+function requestStream(){if(hostConn?.open)hostConn.send({type:'request-stream',viewer:peer.id})}
+
+function connectToStream(id,name){
+ if(!peer||!id||id===peer.id)return;
+ calls.get(id)?.close();
  const call=peer.call(id,new MediaStream(),{metadata:{viewer:true}});
- // A viewer-only empty stream is not a valid offer in some browsers; the remote sharer still receives the call.
  calls.set(id,call);
- call.on('stream',s=>addTile(id,name||participants.get(id)?.nickname||'Compartilhando',s));
+ call.on('stream',s=>addTile(id,name,s));
  call.on('close',()=>{calls.delete(id);removeTile(id)});
  call.on('error',()=>{calls.delete(id)});
 }
+function addSystem(text){const d=document.createElement('div');d.className='system';d.textContent=text;$('chatbody').append(d);$('chatbody').scrollTop=$('chatbody').scrollHeight}
+function addMessage(who,text){const d=document.createElement('div');d.className='msg';d.innerHTML='<div class="who"></div><div class="txt"></div>';d.querySelector('.who').textContent=who;d.querySelector('.txt').textContent=text;$('chatbody').append(d);$('chatbody').scrollTop=$('chatbody').scrollHeight}
+
 async function enter(code,create){
- if(typeof Peer==='undefined'){show('O serviço de conexão não carregou. Atualize a página (Ctrl+F5) e tente novamente.');return}
+ if(typeof Peer==='undefined'){show('O serviço de conexão não carregou. Atualize a página e tente novamente.');return}
  room=safe(code);if(!room){show('Informe um código de sala.');return}
  nickname=$('nick').value.trim()||'Visitante';isHost=create;
  $('lobby').style.display='none';$('room').style.display='block';$('roomLabel').textContent=room;
+ $('roleBadge').textContent=isHost?'CRIADOR':'ESPECTADOR';$('roleBadge').className='badge '+(isHost?'hostbadge':'');
+ $('share').style.display=isHost?'inline-block':'none';$('record').style.display=isHost?'inline-block':'none';
+ $('watchbar').textContent='Conectando à sala...';
  try{
-  if(create){peer=new Peer(hostId(room),{debug:1});peer.on('open',()=>{show('Sala criada! Envie o convite.');updatePeople()});peer.on('connection',c=>{c.on('open',()=>{participants.set(c.peer,{conn:c,nickname:'Participante'});c.on('data',m=>handleHostMessage(c.peer,m));c.on('close',()=>{participants.delete(c.peer);broadcast({type:'roster',list:roster()});updatePeople()})})});peer.on('call',call=>{call.answer(localStream||undefined);call.on('stream',s=>addTile(call.peer,participants.get(call.peer)?.nickname||'Participante',s));call.on('close',()=>removeTile(call.peer))});}
-  else{peer=new Peer();peer.on('open',()=>{hostConn=peer.connect(hostId(room));hostConn.on('open',()=>{hostConn.send({type:'hello',nickname});show('Você entrou na sala.')});hostConn.on('data',handleSignal);hostConn.on('close',()=>show('Conexão com a sala perdida.'))});peer.on('call',call=>{call.answer();call.on('stream',s=>addTile(call.peer,participants.get(call.peer)?.nickname||'Compartilhando',s));call.on('close',()=>removeTile(call.peer))});}
-  peer.on('error',e=>{console.error('TelaLivre/PeerJS',e);show('Conexão: '+(e.type==='unavailable-id'?'este código já está em uso; escolha outro':e.type==='peer-unavailable'?'sala não encontrada':e.type||'erro') )});
- }catch(e){show('Não foi possível conectar.');leaveRoom()}
+  if(isHost){
+   peer=new Peer(hostId(room),{debug:1});
+   peer.on('open',()=>{show('Sala criada! Envie o convite.');updatePeople();addSystem('Sala criada por '+nickname+'.')});
+   peer.on('connection',c=>{
+    c.on('open',()=>{participants.set(c.peer,{conn:c,nickname:'Participante'});c.on('data',m=>handleHostMessage(c.peer,m));c.on('close',()=>{const n=participants.get(c.peer)?.nickname||'Participante';participants.delete(c.peer);broadcast({type:'roster',list:roster()});broadcast({type:'share-stop',owner:c.peer});removeTile(c.peer);updatePeople();addSystem(n+' saiu da sala.')})});
+   });
+   peer.on('call',call=>{
+    call.answer(localStream||new MediaStream());
+    call.on('stream',s=>{if(call.peer!==peer.id)addTile(call.peer,participants.get(call.peer)?.nickname||'Participante',s)});
+    call.on('close',()=>removeTile(call.peer));
+   });
+  }else{
+   peer=new Peer(undefined,{debug:1});
+   peer.on('open',()=>{hostConn=peer.connect(hostId(room),{reliable:true});hostConn.on('open',()=>{hostConn.send({type:'hello',nickname});show('Você entrou para assistir.');});hostConn.on('data',handleSignal);hostConn.on('close',()=>show('Conexão com a sala perdida.'))});
+   peer.on('call',call=>{call.answer();call.on('stream',s=>addTile(call.peer,'Tela do criador',s));call.on('close',()=>removeTile(call.peer));});
+  }
+  peer.on('error',e=>{console.error(e);show(e.type==='unavailable-id'?'Esse código já está sendo usado. Escolha outro.':e.type==='peer-unavailable'?'Sala não encontrada.':'Erro de conexão: '+(e.type||'desconhecido'))});
+ }catch(e){console.error(e);show('Não foi possível conectar à sala.');leaveRoom(false)}
 }
+
 $('create').onclick=()=>{let c=safe($('code').value)||Math.random().toString(36).slice(2,8).toUpperCase();$('code').value=c;enter(c,true)};
 $('join').onclick=()=>enter($('code').value,false);
 $('code').addEventListener('input',e=>e.target.value=safe(e.target.value));
 $('copy').onclick=async()=>{const u=location.href.split('?')[0]+'?room='+room;try{await navigator.clipboard.writeText(u);show('Convite copiado!')}catch{show(u)}};
-$('share').onclick=async()=>{try{localStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});addTile(peer.id,nickname+' (você)',localStream);announce({type:'share-start'});for(const p of roster()){if(p.id!==peer.id){const c=peer.call(p.id,localStream);calls.set(p.id,c)}}localStream.getVideoTracks()[0].addEventListener('ended',stopShare)}catch(e){show(e.name==='NotAllowedError'?'Compartilhamento cancelado.':'Não foi possível compartilhar a tela.')}};
-function stopShare(){if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}announce({type:'share-stop'});removeTile(peer?.id)}
-$('record').onclick=()=>{if(recorder&&recorder.state==='recording'){recorder.stop();$('record').textContent='● Gravar localmente';return}if(!localStream){show('Compartilhe sua tela antes de gravar.');return}try{recordChunks=[];recorder=new MediaRecorder(localStream);recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(recordChunks,{type:recorder.mimeType||'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='telalivre-'+room+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);show('Gravação salva no seu dispositivo.')};recorder.start();$('record').textContent='■ Parar gravação';show('Gravação local iniciada.')}catch(e){show('Gravação não suportada neste navegador.')}};
-function leaveRoom(){stopShare();if(recorder?.state==='recording')recorder.stop();if(isHost){broadcast({type:'host-closed'});participants.forEach(p=>p.conn?.close())}else announce({type:'bye'});calls.forEach(c=>c.close());peer?.destroy();peer=null;participants.clear();calls.clear();hostConn=null;isHost=false;$('room').style.display='none';$('lobby').style.display='block';$('screens').innerHTML='';renderEmpty()}
-$('leave').onclick=leaveRoom;
+
+$('share').onclick=async()=>{
+ try{
+  if(!isHost)return;
+  localStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true});
+  addTile(peer.id,nickname+' (você)',localStream);
+  broadcast({type:'share-start',owner:peer.id,nickname});
+  for(const [id,p] of participants){
+   try{const call=peer.call(id,localStream,{metadata:{publisher:true}});calls.set(id,call);call.on('close',()=>calls.delete(id))}catch{}
+  }
+  localStream.getVideoTracks()[0].addEventListener('ended',stopShare);
+  $('share').textContent='Parar transmissão';$('share').classList.add('danger');
+ }catch(e){show(e.name==='NotAllowedError'?'Compartilhamento cancelado.':'Não foi possível compartilhar a tela.')}
+};
+
+function stopShare(){
+ if(!localStream)return;
+ localStream.getTracks().forEach(t=>t.stop());localStream=null;
+ broadcast({type:'share-stop',owner:peer.id});
+ for(const [id,c] of calls){c.close();calls.delete(id)}
+ removeTile(peer.id);$('share').textContent='Compartilhar tela';$('share').classList.remove('danger');
+}
+$('record').onclick=()=>{
+ if(recorder?.state==='recording'){recorder.stop();$('record').textContent='● Gravar';return}
+ if(!localStream){show('Compartilhe sua tela antes de gravar.');return}
+ try{recordChunks=[];recorder=new MediaRecorder(localStream);recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};recorder.onstop=()=>{const b=new Blob(recordChunks,{type:recorder.mimeType||'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='telalivre-'+room+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);show('Gravação salva no seu dispositivo.')};recorder.start();$('record').textContent='■ Parar gravação';show('Gravação local iniciada.')}catch{show('Gravação não suportada neste navegador.')}
+};
+
+$('chatform').onsubmit=e=>{
+ e.preventDefault();const text=$('chattext').value.trim();if(!text)return;
+ if(isHost){broadcast({type:'chat',nickname,text});addMessage(nickname,text)}else sendHost({type:'chat',text});
+ $('chattext').value='';
+};
+$('minChat').onclick=()=>{$('chat').classList.toggle('min');$('minChat').textContent=$('chat').classList.contains('min')?'＋':'−'};
+
+function leaveRoom(showMessage=true){
+ if(localStream)stopShare();
+ if(recorder?.state==='recording')recorder.stop();
+ if(isHost){broadcast({type:'host-closed'});participants.forEach(p=>p.conn?.close())}
+ else if(hostConn?.open)hostConn.send({type:'bye'});
+ calls.forEach(c=>c.close());calls.clear();peer?.destroy();peer=null;hostConn=null;participants.clear();isHost=false;
+ $('room').style.display='none';$('lobby').style.display='block';$('screens').innerHTML='';renderEmpty();$('chatbody').innerHTML='<div class="system">As mensagens não são salvas no servidor.</div>';if(showMessage)show('Você saiu da sala.');
+}
+$('leave').onclick=()=>leaveRoom(true);
+
 const params=new URLSearchParams(location.search);if(params.get('room'))$('code').value=safe(params.get('room'));
 window.addEventListener('beforeunload',()=>{try{if(localStream)localStream.getTracks().forEach(t=>t.stop());peer?.destroy()}catch{}});
 </script>
-</body></html>
+</body>
+</html>
