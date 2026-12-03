@@ -179,12 +179,25 @@ function handleHostMessage(from,msg){
 function applyQualityToCall(call,quality){
  if(!call?.peerConnection)return;
  const scale={720:3,1080:2,1440:1.5,2160:1}[String(quality)]||2;
- const bitrate={720:2500000,1080:6000000,1440:10000000,2160:18000000}[String(quality)]||6000000;
+ const bitrate={720:4000000,1080:9000000,1440:16000000,2160:35000000}[String(quality)]||9000000;
  try{
   const senders=call.peerConnection.getSenders();
-  const sender=senders.find(s=>s.track?.kind==='video');
-  if(!sender)return;
-  const p=sender.getParameters();
+  const videoSender=senders.find(s=>s.track?.kind==='video');
+  const audioSender=senders.find(s=>s.track?.kind==='audio');
+  if(videoSender){
+   const p=videoSender.getParameters();
+   if(!p.encodings||!p.encodings.length)p.encodings=[{}];
+   p.encodings.forEach(e=>{e.scaleResolutionDownBy=scale;e.maxBitrate=bitrate;e.maxFramerate=60;e.maxFramerate=60});
+   videoSender.setParameters(p).catch(e=>console.warn('TelaLivre vídeo',e));
+  }
+  if(audioSender){
+   const ap=audioSender.getParameters();
+   if(!ap.encodings||!ap.encodings.length)ap.encodings=[{}];
+   ap.encodings.forEach(e=>{e.maxBitrate=192000});
+   audioSender.setParameters(ap).catch(e=>console.warn('TelaLivre áudio',e));
+  }
+  return;
+  const p=videoSender.getParameters();
   if(!p.encodings||!p.encodings.length)p.encodings=[{}];
   p.encodings.forEach(e=>{e.scaleResolutionDownBy=scale;e.maxBitrate=bitrate;e.maxFramerate=60});
   sender.setParameters(p).catch(e=>console.warn('TelaLivre qualidade',e));
@@ -278,7 +291,11 @@ $('share').onclick=async()=>{
   if(!isHost)return;
   localStream=await navigator.mediaDevices.getDisplayMedia({
    video:{width:{ideal:3840,max:3840},height:{ideal:2160,max:2160},frameRate:{ideal:60,max:60}},
-   audio:true
+   audio:{
+    channelCount:{ideal:2},
+    sampleRate:{ideal:48000},
+    sampleSize:{ideal:16}
+   }
   });
   shareActive=true;
   const previewStream=new MediaStream(localStream.getVideoTracks());addTile(peer.id,nickname+' (você)',previewStream,true,false);
