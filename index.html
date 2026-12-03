@@ -48,7 +48,8 @@ header{height:64px;border-bottom:1px solid #ffffff10;display:flex;align-items:ce
   </div>
  </div>
  <div class="layout chat-hidden" id="roomLayout">
-  <button class="fullscreen-toggle" id="fullscreenToggle" type="button" title="Tela cheia" aria-label="Tela cheia">⛶</button>\n  <button class="chat-toggle" id="chatToggle" type="button" title="Abrir chat" aria-label="Abrir chat">‹</button>
+  <button class="fullscreen-toggle" id="fullscreenToggle" type="button" title="Tela cheia" aria-label="Tela cheia">⛶</button>
+  <button class="chat-toggle" id="chatToggle" type="button" title="Abrir chat" aria-label="Abrir chat">‹</button>
   <div class="mainarea">
    <div class="screenarea"><div class="grid" id="screens"><div class="empty">Nenhuma tela sendo transmitida.<br><br>Quando o criador compartilhar, a transmissão aparecerá aqui.</div></div></div>
    <div class="watchbar" id="watchbar">Conectando à sala...</div>
@@ -294,7 +295,13 @@ $('chatform').onsubmit=e=>{
 };
 const roomLayout=$('roomLayout'),chat=$('chat'),chatToggle=$('chatToggle'),fullscreenToggle=$('fullscreenToggle'),roomEl=$('room');
 let chatHideTimer,fullscreenHideTimer;
-function revealFullscreenButton(){\n  fullscreenToggle.classList.add('visible');\n  clearTimeout(fullscreenHideTimer);\n  fullscreenHideTimer=setTimeout(()=>fullscreenToggle.classList.remove('visible'),1800);\n}\nfunction revealChatButton(){\n  revealFullscreenButton();
+function revealFullscreenButton(){
+  fullscreenToggle.classList.add('visible');
+  clearTimeout(fullscreenHideTimer);
+  fullscreenHideTimer=setTimeout(()=>fullscreenToggle.classList.remove('visible'),1800);
+}
+function revealChatButton(){
+  revealFullscreenButton();
   chatToggle.classList.add('visible');
   clearTimeout(chatHideTimer);
   if(chat.classList.contains('min')) chatHideTimer=setTimeout(()=>chatToggle.classList.remove('visible'),1800);
@@ -318,7 +325,20 @@ function closeChat(){
 chatToggle.onclick=()=>chat.classList.contains('min')?openChat():closeChat();
 $('minChat').onclick=closeChat;
 roomLayout.addEventListener('mousemove',revealChatButton);
-roomLayout.addEventListener('mouseenter',revealChatButton);\nfullscreenToggle.onclick=async()=>{\n  try{\n    if(document.fullscreenElement){await document.exitFullscreen();}\n    else await roomEl.requestFullscreen();\n  }catch(e){show('O navegador bloqueou a tela cheia. Use o botão novamente.')}\n};\ndocument.addEventListener('fullscreenchange',()=>{\n  const active=document.fullscreenElement===roomEl;\n  fullscreenToggle.textContent=active?'⛶':'⛶';\n  fullscreenToggle.title=active?'Sair da tela cheia':'Tela cheia';\n  fullscreenToggle.setAttribute('aria-label',active?'Sair da tela cheia':'Tela cheia');\n  if(active)fullscreenToggle.classList.add('visible');\n});
+roomLayout.addEventListener('mouseenter',revealChatButton);
+fullscreenToggle.onclick=async()=>{
+  try{
+    if(document.fullscreenElement){await document.exitFullscreen();}
+    else await roomEl.requestFullscreen();
+  }catch(e){show('O navegador bloqueou a tela cheia. Use o botão novamente.')}
+};
+document.addEventListener('fullscreenchange',()=>{
+  const active=document.fullscreenElement===roomEl;
+  fullscreenToggle.textContent=active?'⛶':'⛶';
+  fullscreenToggle.title=active?'Sair da tela cheia':'Tela cheia';
+  fullscreenToggle.setAttribute('aria-label',active?'Sair da tela cheia':'Tela cheia');
+  if(active)fullscreenToggle.classList.add('visible');
+});
 window.addEventListener('mousemove',e=>{
   if(e.clientY>=64) revealChatButton();
 });
