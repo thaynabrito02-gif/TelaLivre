@@ -51,7 +51,8 @@ function announce(msg){sendHost(msg)}
 function handleHostMessage(from,msg){
  if(!isHost)return;
  if(msg.type==='hello'){participants.set(from,{conn:participants.get(from)?.conn,nickname:msg.nickname||'Participante'});const c=participants.get(from).conn;c?.send({type:'roster',list:roster()});broadcast({type:'roster',list:roster()},from);updatePeople()}
- if(msg.type==='share-start'){connectMedia(from,participants.get(from)?.nickname||'Participante');broadcast({...msg,owner:from,nickname:participants.get(from)?.nickname||'Participante'},from)}\n if(msg.type==='share-stop'){calls.get(from)?.close();calls.delete(from);removeTile(from);broadcast({...msg,owner:from},from)}
+ if(msg.type==='share-start'){connectMedia(from,participants.get(from)?.nickname||'Participante');broadcast({...msg,owner:from,nickname:participants.get(from)?.nickname||'Participante'},from)}
+ if(msg.type==='share-stop'){calls.get(from)?.close();calls.delete(from);removeTile(from);broadcast({...msg,owner:from},from)}
  if(msg.type==='bye'){participants.delete(from);broadcast({type:'roster',list:roster()});broadcast({type:'share-stop',owner:from});updatePeople()}
 }
 function handleSignal(msg){
