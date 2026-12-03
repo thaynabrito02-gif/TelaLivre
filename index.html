@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TelaLivre — Sala</title>
 <meta name="description" content="Compartilhe sua tela com amigos, assista e converse sem microfone.">
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js'"></script>
 <style>
 :root{color-scheme:dark;--bg:#080b12;--panel:#111827;--panel2:#172235;--line:#28374f;--text:#f3f6fc;--muted:#99a8bd;--blue:#568cff;--green:#35d39a;--red:#e05268}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -71,6 +71,7 @@ let participants=new Map(),calls=new Map(),localStream=null,recorder=null,record
 const show=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(show.t);show.t=setTimeout(()=>t.style.display='none',2800)};
 const safe=s=>String(s||'').replace(/[^a-z0-9]/gi,'').toUpperCase().slice(0,10);
 const hostId=code=>'tlhost'+code.toLowerCase();
+const newRoomCode=()=>Math.random().toString(36).slice(2,12).toUpperCase();
 
 function roster(){return [{id:peer.id,nickname},...Array.from(participants.entries()).map(([id,p])=>({id,nickname:p.nickname||'Participante'}))]}
 function updatePeople(){ $('watchbar').textContent=roster().length+' participante(s) na sala · '+(isHost?'Você é o criador da sala':'Você está assistindo'); }
@@ -252,7 +253,7 @@ async function enter(code,create){
   peer.on('error',e=>{
    console.error('TelaLivre PeerJS',e);
    if(isHost && e.type==='unavailable-id'){
-    const novo=Math.random().toString(36).slice(2,8).toUpperCase();
+    const novo=newRoomCode();
     try{peer.destroy()}catch{}
     peer=null;
     $('code').value=novo;
@@ -262,12 +263,12 @@ async function enter(code,create){
     setTimeout(()=>enter(novo,true),350);
     return;
    }
-   show(e.type==='peer-unavailable'?'Sala não encontrada.':e.type==='unavailable-id'?'Não foi possível reservar o código da sala.':'Erro de conexão: '+(e.type||'desconhecido'));
+   show(e.type==='peer-unavailable'?'Sala não encontrada.':e.type==='unavailable-id'?'Esse código já está ocupado. Gerando outro...':e.type==='network'||e.type==='server-error'||e.type==='socket-error'?'Não foi possível conectar ao servidor de salas. Verifique sua internet.':'Erro de conexão: '+(e.type||'desconhecido'));
   });
  }catch(e){console.error(e);show('Não foi possível conectar à sala.');leaveRoom(false)}
 }
 
-$('create').onclick=()=>{let c=safe($('code').value)||Math.random().toString(36).slice(2,8).toUpperCase();$('code').value=c;enter(c,true)};
+$('create').onclick=()=>{let c=safe($('code').value)||newRoomCode();$('code').value=c;enter(c,true)};
 $('join').onclick=()=>enter($('code').value,false);
 $('code').addEventListener('input',e=>e.target.value=safe(e.target.value));
 $('copy').onclick=async()=>{const u=location.href.split('?')[0]+'?room='+room;try{await navigator.clipboard.writeText(u);show('Convite copiado!')}catch{show(u)}};
