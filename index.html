@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TelaLivre — Compartilhe sua tela</title>
 <meta name="description" content="Salas rápidas para compartilhar telas com amigos. Sem microfone e sem cadastro.">
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#090d16;--panel:#111827;--panel2:#182235;--line:#27364d;--text:#eef4ff;--muted:#9eacc2;--blue:#548bff;--green:#35d39a;--red:#ff6377}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3157 0,transparent 55%),var(--bg);color:var(--text);font:15px Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
@@ -70,13 +70,14 @@ function connectMedia(id,name='Participante'){
  call.on('error',()=>{calls.delete(id)});
 }
 async function enter(code,create){
+ if(typeof Peer==='undefined'){show('O serviço de conexão não carregou. Atualize a página (Ctrl+F5) e tente novamente.');return}
  room=safe(code);if(!room){show('Informe um código de sala.');return}
  nickname=$('nick').value.trim()||'Visitante';isHost=create;
  $('lobby').style.display='none';$('room').style.display='block';$('roomLabel').textContent=room;
  try{
-  if(create){peer=new Peer(hostId(room));peer.on('open',()=>{show('Sala criada! Envie o convite.');updatePeople()});peer.on('connection',c=>{c.on('open',()=>{participants.set(c.peer,{conn:c,nickname:'Participante'});c.on('data',m=>handleHostMessage(c.peer,m));c.on('close',()=>{participants.delete(c.peer);broadcast({type:'roster',list:roster()});updatePeople()})})});peer.on('call',call=>{call.answer(localStream||undefined);call.on('stream',s=>addTile(call.peer,participants.get(call.peer)?.nickname||'Participante',s));call.on('close',()=>removeTile(call.peer))});}
+  if(create){peer=new Peer(hostId(room),{debug:1});peer.on('open',()=>{show('Sala criada! Envie o convite.');updatePeople()});peer.on('connection',c=>{c.on('open',()=>{participants.set(c.peer,{conn:c,nickname:'Participante'});c.on('data',m=>handleHostMessage(c.peer,m));c.on('close',()=>{participants.delete(c.peer);broadcast({type:'roster',list:roster()});updatePeople()})})});peer.on('call',call=>{call.answer(localStream||undefined);call.on('stream',s=>addTile(call.peer,participants.get(call.peer)?.nickname||'Participante',s));call.on('close',()=>removeTile(call.peer))});}
   else{peer=new Peer();peer.on('open',()=>{hostConn=peer.connect(hostId(room));hostConn.on('open',()=>{hostConn.send({type:'hello',nickname});show('Você entrou na sala.')});hostConn.on('data',handleSignal);hostConn.on('close',()=>show('Conexão com a sala perdida.'))});peer.on('call',call=>{call.answer();call.on('stream',s=>addTile(call.peer,participants.get(call.peer)?.nickname||'Compartilhando',s));call.on('close',()=>removeTile(call.peer))});}
-  peer.on('error',e=>show('Conexão: '+(e.type==='peer-unavailable'?'sala não encontrada':e.type)));
+  peer.on('error',e=>{console.error('TelaLivre/PeerJS',e);show('Conexão: '+(e.type==='unavailable-id'?'este código já está em uso; escolha outro':e.type==='peer-unavailable'?'sala não encontrada':e.type||'erro') )});
  }catch(e){show('Não foi possível conectar.');leaveRoom()}
 }
 $('create').onclick=()=>{let c=safe($('code').value)||Math.random().toString(36).slice(2,8).toUpperCase();$('code').value=c;enter(c,true)};
