@@ -74,7 +74,16 @@ const hostId=code=>'tlhost'+code.toLowerCase();
 const newRoomCode=()=>Math.random().toString(36).slice(2,12).toUpperCase();
 
 function roster(){return [{id:peer.id,nickname},...Array.from(participants.entries()).map(([id,p])=>({id,nickname:p.nickname||'Participante'}))]}
-function updatePeople(){ $('watchbar').textContent=roster().length+' participante(s) na sala · '+(isHost?'Você é o criador da sala':'Você está assistindo'); }
+function updatePeople(){
+  if(isHost){
+   const viewers=Array.from(participants.values()).map(p=>p.nickname||'Participante');
+   $('watchbar').textContent=viewers.length
+    ? '👁 '+viewers.length+' espectador(es): '+viewers.join(', ')
+    : '👁 Nenhum espectador conectado · Você é o criador da sala';
+  }else{
+   $('watchbar').textContent=roster().length+' participante(s) na sala · Você está assistindo';
+  }
+ }
 function renderEmpty(){if(!$('screens').children.length)$('screens').innerHTML='<div class="empty">Nenhuma tela sendo transmitida.<br><br>Quando o criador compartilhar, a transmissão aparecerá aqui.</div>'}
 function addTile(id,name,stream,muted=false,showControls=!muted,autoHideControls=false){
  let tile=document.getElementById('tile-'+id);
