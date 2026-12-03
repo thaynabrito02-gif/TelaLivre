@@ -81,9 +81,7 @@ function addTile(id,name,stream,muted=false,showControls=!muted,autoHideControls
   const v=document.createElement('video');
   v.autoplay=true;v.playsInline=true;v.controls=false;v.disablePictureInPicture=true;v.muted=!!muted;v.volume=1;
   v.addEventListener('contextmenu',e=>e.preventDefault());
-  const l=document.createElement('div');l.className='label';
-  const fs=document.createElement('button');fs.className='tilefs';fs.type='button';fs.textContent='⛶';fs.title='Tela cheia';fs.onclick=()=>{if(v.requestFullscreen)v.requestFullscreen()};
-  tile.append(v,l,fs);
+  tile.append(v);
   if(showControls){
    const controls=document.createElement('div');controls.className='tilecontrols'+(autoHideControls?' auto-hide':'');
    const mb=document.createElement('button');mb.type='button';mb.textContent='🔊';mb.title='Ativar/desativar áudio';
@@ -107,7 +105,6 @@ function addTile(id,name,stream,muted=false,showControls=!muted,autoHideControls
   $('screens').querySelector('.empty')?.remove();$('screens').append(tile)
  }
  const v=tile.querySelector('video');v.srcObject=stream;v.muted=!!muted;
- tile.querySelector('.label').textContent=name;
  if(showControls){const range=tile.querySelector('.tilecontrols input');if(range&&!muted)range.value=String(v.volume||.8)}
 }
 
