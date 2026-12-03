@@ -15,9 +15,9 @@ header{height:64px;border-bottom:1px solid #ffffff10;display:flex;align-items:ce
 #lobby{max-width:850px;margin:80px auto;padding:0 22px}.hero{text-align:center;margin-bottom:30px}.eyebrow{color:#8db2ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(36px,5vw,58px);letter-spacing:-2.5px;margin:12px 0}.hero p{color:var(--muted);line-height:1.6;max-width:620px;margin:auto}
 .card{background:linear-gradient(145deg,#141f32,#0f1725);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 25px 80px #0006}.row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:220px}label{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#080e18;color:#fff;outline:none}input:focus{border-color:var(--blue)}.actions{display:flex;gap:10px;margin-top:15px}.hint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:16px}
 #room{display:none;position:fixed;left:0;right:0;top:64px;bottom:0;height:auto;max-height:none;overflow:hidden}.roombar{height:64px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px;background:#0d1420}.roomtitle{display:flex;align-items:center;gap:12px}.roomname{font-weight:800}.badge{font-size:11px;padding:5px 8px;border-radius:7px;background:#20314a;color:#9fc0ff}.hostbadge{background:#173f36;color:#72e4bc}.roomtools{display:flex;gap:8px;flex-wrap:wrap}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;height:calc(100% - 64px);min-height:0;overflow:hidden}.mainarea{min-width:0;min-height:0;height:100%;display:flex;flex-direction:column;background:#060910;overflow:hidden}.screenarea{flex:1;min-height:0;height:100%;max-height:100%;overflow:hidden;padding:8px;display:flex}.grid{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);gap:10px;width:100%;height:100%;min-height:0;overflow:hidden}.tile{position:relative;background:#020409;border:1px solid #24324a;border-radius:14px;overflow:hidden;min-height:0;height:100%;box-shadow:0 14px 40px #0007;display:flex;align-items:center;justify-content:center}.tile video{display:block;width:100%;height:100%;object-fit:contain;background:#020409;pointer-events:none;user-select:none}.tile{-webkit-user-select:none;user-select:none}.grid:has(.tile:nth-child(2)) .tile{height:100%}.tilecontrols{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:7px 9px;background:#000b;border:1px solid #fff2;border-radius:10px;z-index:3;opacity:1;transition:opacity .22s ease}.tilecontrols.auto-hide{opacity:0;pointer-events:none}.tilecontrols button{padding:5px 7px;border-radius:7px;background:#24334b;border:1px solid #ffffff18}.tilecontrols input[type=range]{width:90px;accent-color:var(--blue)}.tilefs{position:absolute;right:10px;top:10px;padding:6px 9px;border-radius:8px;background:#000b;border:1px solid #fff2;color:#fff;z-index:2}.tile .label{position:absolute;left:12px;top:12px;padding:7px 10px;background:#000b;border:1px solid #fff1;border-radius:8px;font-size:12px}.empty{min-height:55vh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);border:1px dashed #34435b;border-radius:15px;padding:30px}.watchbar{height:42px;padding:0 16px;color:var(--muted);font-size:12px;border-top:1px solid #ffffff0b;display:flex;align-items:center}
-.chat{min-height:0;overflow:hidden;border-left:1px solid #ffffff12;background:#0d1420;display:flex;flex-direction:column;min-width:0}.chathead{height:55px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:800}.chatbody{flex:1;overflow:auto;padding:14px}.msg{margin-bottom:12px}.msg .who{font-size:11px;color:#82aaff;margin-bottom:3px;font-weight:800}.msg .txt{color:#dbe3f1;line-height:1.4;word-break:break-word}.system{color:#78889f;font-size:11px;text-align:center;margin:10px 0}.chatinput{padding:12px;border-top:1px solid #ffffff10;display:flex;gap:8px}.chatinput input{padding:11px}.chatinput button{padding:10px 13px}
-.chat.min{width:48px}.chat.min .chathead{height:100%;writing-mode:vertical-rl;justify-content:center;gap:14px}.chat.min .chathead button{transform:rotate(90deg)}.chat.min .chatbody,.chat.min .chatinput{display:none}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;height:calc(100% - 64px);min-height:0;overflow:hidden;position:relative}.layout.chat-hidden{grid-template-columns:minmax(0,1fr)}.mainarea{min-width:0;min-height:0;height:100%;display:flex;flex-direction:column;background:#060910;overflow:hidden}.screenarea{flex:1;min-height:0;height:100%;max-height:100%;overflow:hidden;padding:8px;display:flex}.grid{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);gap:10px;width:100%;height:100%;min-height:0;overflow:hidden}.tile{position:relative;background:#020409;border:1px solid #24324a;border-radius:14px;overflow:hidden;min-height:0;height:100%;box-shadow:0 14px 40px #0007;display:flex;align-items:center;justify-content:center}.tile video{display:block;width:100%;height:100%;object-fit:contain;background:#020409;pointer-events:none;user-select:none}.tile{-webkit-user-select:none;user-select:none}.grid:has(.tile:nth-child(2)) .tile{height:100%}.tilecontrols{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:7px 9px;background:#000b;border:1px solid #fff2;border-radius:10px;z-index:3;opacity:1;transition:opacity .22s ease}.tilecontrols.auto-hide{opacity:0;pointer-events:none}.tilecontrols button{padding:5px 7px;border-radius:7px;background:#24334b;border:1px solid #ffffff18}.tilecontrols input[type=range]{width:90px;accent-color:var(--blue)}.tilefs{position:absolute;right:10px;top:10px;padding:6px 9px;border-radius:8px;background:#000b;border:1px solid #fff2;color:#fff;z-index:2}.tile .label{position:absolute;left:12px;top:12px;padding:7px 10px;background:#000b;border:1px solid #fff1;border-radius:8px;font-size:12px}.empty{min-height:55vh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);border:1px dashed #34435b;border-radius:15px;padding:30px}.watchbar{height:42px;padding:0 16px;color:var(--muted);font-size:12px;border-top:1px solid #ffffff0b;display:flex;align-items:center}
+.chat{min-height:0;overflow:hidden;border-left:1px solid #ffffff12;background:#0d1420;display:flex;flex-direction:column;min-width:0}.chat-toggle{position:absolute;right:12px;top:10px;width:38px;height:38px;padding:0;border-radius:10px;background:#24334b;border:1px solid #ffffff18;z-index:20;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}.chat-toggle.visible{opacity:1;pointer-events:auto}.chat-toggle:hover{transform:translateX(-2px)}.chathead{height:55px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:800}.chatbody{flex:1;overflow:auto;padding:14px}.msg{margin-bottom:12px}.msg .who{font-size:11px;color:#82aaff;margin-bottom:3px;font-weight:800}.msg .txt{color:#dbe3f1;line-height:1.4;word-break:break-word}.system{color:#78889f;font-size:11px;text-align:center;margin:10px 0}.chatinput{padding:12px;border-top:1px solid #ffffff10;display:flex;gap:8px}.chatinput input{padding:11px}.chatinput button{padding:10px 13px}
+.chat.min{display:none}.chat.min .chathead{height:55px}.chat.min .chatbody,.chat.min .chatinput{display:none}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#253653;padding:12px 18px;border-radius:10px;display:none;z-index:50;box-shadow:0 10px 30px #0008}
 @media(max-width:850px){html,body{overflow:auto}#room{position:static;height:auto;max-height:none;overflow:visible}.layout{grid-template-columns:1fr;height:auto;overflow:visible}.room{height:auto}.chat{height:310px;border-left:0;border-top:1px solid #ffffff12}.grid{grid-template-columns:1fr}.tile{min-height:220px}.roombar{height:auto;min-height:64px;padding:10px;align-items:flex-start}.roomtools{justify-content:flex-end}.status{display:none}}
 </style>
@@ -47,12 +47,13 @@ header{height:64px;border-bottom:1px solid #ffffff10;display:flex;align-items:ce
    <button class="danger" id="leave">Sair</button>
   </div>
  </div>
- <div class="layout">
+ <div class="layout chat-hidden" id="roomLayout">
+  <button class="chat-toggle" id="chatToggle" type="button" title="Abrir chat" aria-label="Abrir chat">‹</button>
   <div class="mainarea">
    <div class="screenarea"><div class="grid" id="screens"><div class="empty">Nenhuma tela sendo transmitida.<br><br>Quando o criador compartilhar, a transmissão aparecerá aqui.</div></div></div>
    <div class="watchbar" id="watchbar">Conectando à sala...</div>
   </div>
-  <aside class="chat" id="chat">
+  <aside class="chat min" id="chat">
    <div class="chathead"><span>💬 Chat da sala</span><button class="secondary" id="minChat" title="Minimizar chat">−</button></div>
    <div class="chatbody" id="chatbody"><div class="system">As mensagens não são salvas no servidor.</div></div>
    <form class="chatinput" id="chatform"><input id="chattext" maxlength="500" placeholder="Digite uma mensagem..."><button>Enviar</button></form>
@@ -249,7 +250,37 @@ $('chatform').onsubmit=e=>{
  if(isHost){broadcast({type:'chat',nickname,text});addMessage(nickname,text)}else sendHost({type:'chat',text});
  $('chattext').value='';
 };
-$('minChat').onclick=()=>{$('chat').classList.toggle('min');$('minChat').textContent=$('chat').classList.contains('min')?'＋':'−'};
+const roomLayout=$('roomLayout'),chat=$('chat'),chatToggle=$('chatToggle');
+let chatHideTimer;
+function revealChatButton(){
+  chatToggle.classList.add('visible');
+  clearTimeout(chatHideTimer);
+  if(chat.classList.contains('min')) chatHideTimer=setTimeout(()=>chatToggle.classList.remove('visible'),1800);
+}
+function openChat(){
+  chat.classList.remove('min');
+  roomLayout.classList.remove('chat-hidden');
+  chatToggle.textContent='›';
+  chatToggle.title='Fechar chat';
+  chatToggle.setAttribute('aria-label','Fechar chat');
+  revealChatButton();
+}
+function closeChat(){
+  chat.classList.add('min');
+  roomLayout.classList.add('chat-hidden');
+  chatToggle.textContent='‹';
+  chatToggle.title='Abrir chat';
+  chatToggle.setAttribute('aria-label','Abrir chat');
+  revealChatButton();
+}
+chatToggle.onclick=()=>chat.classList.contains('min')?openChat():closeChat();
+$('minChat').onclick=closeChat;
+roomLayout.addEventListener('mousemove',revealChatButton);
+roomLayout.addEventListener('mouseenter',revealChatButton);
+window.addEventListener('mousemove',e=>{
+  if(e.clientY>=64) revealChatButton();
+});
+
 
 function leaveRoom(showMessage=true){
  if(localStream)stopShare();
@@ -257,7 +288,7 @@ function leaveRoom(showMessage=true){
  if(isHost){broadcast({type:'host-closed'});participants.forEach(p=>p.conn?.close())}
  else if(hostConn?.open)hostConn.send({type:'bye'});
  calls.forEach(c=>c.close());calls.clear();peer?.destroy();peer=null;hostConn=null;participants.clear();isHost=false;shareActive=false;
- $('room').style.display='none';$('lobby').style.display='block';$('screens').innerHTML='';renderEmpty();$('chatbody').innerHTML='<div class="system">As mensagens não são salvas no servidor.</div>';if(showMessage)show('Você saiu da sala.');
+ $('room').style.display='none';$('lobby').style.display='block';closeChat();$('screens').innerHTML='';renderEmpty();$('chatbody').innerHTML='<div class="system">As mensagens não são salvas no servidor.</div>';if(showMessage)show('Você saiu da sala.');
 }
 $('leave').onclick=()=>leaveRoom(true);
 
