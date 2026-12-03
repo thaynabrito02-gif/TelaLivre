@@ -1,0 +1,39 @@
+name: TelaLivre Desktop
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'desktop/**'
+      - '.github/workflows/telalivre-desktop.yml'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package.json
+
+      - name: Instalar dependências
+        working-directory: desktop
+        run: npm install
+
+      - name: Gerar instalador e versão portátil
+        working-directory: desktop
+        run: npm run dist
+
+      - name: Publicar arquivos do TelaLivre Desktop
+        uses: actions/upload-artifact@v4
+        with:
+          name: TelaLivre-Desktop-Windows
+          path: |
+            desktop/dist/*.exe
+          if-no-files-found: error
