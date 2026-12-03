@@ -51,7 +51,7 @@ function announce(msg){sendHost(msg)}
 function handleHostMessage(from,msg){
  if(!isHost)return;
  if(msg.type==='hello'){participants.set(from,{conn:participants.get(from)?.conn,nickname:msg.nickname||'Participante'});const c=participants.get(from).conn;c?.send({type:'roster',list:roster()});broadcast({type:'roster',list:roster()},from);updatePeople()}
- if(msg.type==='share-start'||msg.type==='share-stop')broadcast({...msg,owner:from,nickname:participants.get(from)?.nickname||'Participante'},from);
+ if(msg.type==='share-start'){connectMedia(from,participants.get(from)?.nickname||'Participante');broadcast({...msg,owner:from,nickname:participants.get(from)?.nickname||'Participante'},from)}\n if(msg.type==='share-stop'){calls.get(from)?.close();calls.delete(from);removeTile(from);broadcast({...msg,owner:from},from)}
  if(msg.type==='bye'){participants.delete(from);broadcast({type:'roster',list:roster()});broadcast({type:'share-stop',owner:from});updatePeople()}
 }
 function handleSignal(msg){
@@ -73,7 +73,7 @@ async function enter(code,create){
  nickname=$('nick').value.trim()||'Visitante';isHost=create;
  $('lobby').style.display='none';$('room').style.display='block';$('roomLabel').textContent=room;
  try{
-  if(create){peer=new Peer(hostId(room));peer.on('open',()=>{show('Sala criada! Envie o convite.');updatePeople()});peer.on('connection',c=>{c.on('open',()=>{participants.set(c.peer,{conn:c,nickname:'Participante'});c.on('data',m=>handleHostMessage(c.peer,m));c.on('close',()=>{participants.delete(c.peer);broadcast({type:'roster',list:roster()});updatePeople()})})});peer.on('call',call=>{call.answer();call.on('stream',s=>addTile(call.peer,participants.get(call.peer)?.nickname||'Participante',s));call.on('close',()=>removeTile(call.peer))});}
+  if(create){peer=new Peer(hostId(room));peer.on('open',()=>{show('Sala criada! Envie o convite.');updatePeople()});peer.on('connection',c=>{c.on('open',()=>{participants.set(c.peer,{conn:c,nickname:'Participante'});c.on('data',m=>handleHostMessage(c.peer,m));c.on('close',()=>{participants.delete(c.peer);broadcast({type:'roster',list:roster()});updatePeople()})})});peer.on('call',call=>{call.answer(localStream||undefined);call.on('stream',s=>addTile(call.peer,participants.get(call.peer)?.nickname||'Participante',s));call.on('close',()=>removeTile(call.peer))});}
   else{peer=new Peer();peer.on('open',()=>{hostConn=peer.connect(hostId(room));hostConn.on('open',()=>{hostConn.send({type:'hello',nickname});show('Você entrou na sala.')});hostConn.on('data',handleSignal);hostConn.on('close',()=>show('Conexão com a sala perdida.'))});peer.on('call',call=>{call.answer();call.on('stream',s=>addTile(call.peer,participants.get(call.peer)?.nickname||'Compartilhando',s));call.on('close',()=>removeTile(call.peer))});}
   peer.on('error',e=>show('Conexão: '+(e.type==='peer-unavailable'?'sala não encontrada':e.type)));
  }catch(e){show('Não foi possível conectar.');leaveRoom()}
