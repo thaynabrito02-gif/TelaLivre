@@ -249,7 +249,21 @@ async function enter(code,create){
    peer.on('open',()=>{hostConn=peer.connect(hostId(room),{reliable:true});hostConn.on('open',()=>{hostConn.send({type:'hello',nickname});show('Você entrou para assistir.');});hostConn.on('data',handleSignal);hostConn.on('close',()=>show('Conexão com a sala perdida.'))});
    peer.on('call',call=>{call.answer();call.on('stream',s=>{addTile(call.peer,'Tela do criador',s,false,true,true);const rv=document.querySelector('#tile-'+CSS.escape(call.peer)+' video');if(rv){rv.controls=false;rv.muted=false;rv.volume=.8;}});call.on('close',()=>{removeTile(call.peer);calls.delete(call.peer)});call.on('error',e=>{console.error('TelaLivre viewer call',e);removeTile(call.peer);calls.delete(call.peer)});});
   }
-  peer.on('error',e=>{\n   console.error('TelaLivre PeerJS',e);\n   if(isHost && e.type==='unavailable-id'){\n    const novo=Math.random().toString(36).slice(2,8).toUpperCase();\n    try{peer.destroy()}catch{}\n    peer=null;\n    $('code').value=novo;\n    room=novo;\n    $('roomLabel').textContent=novo;\n    show('Esse código já estava ocupado. Criando uma nova sala: '+novo);\n    setTimeout(()=>enter(novo,true),350);\n    return;\n   }\n   show(e.type==='peer-unavailable'?'Sala não encontrada.':e.type==='unavailable-id'?'Não foi possível reservar o código da sala.':'Erro de conexão: '+(e.type||'desconhecido'));\n  });
+  peer.on('error',e=>{
+   console.error('TelaLivre PeerJS',e);
+   if(isHost && e.type==='unavailable-id'){
+    const novo=Math.random().toString(36).slice(2,8).toUpperCase();
+    try{peer.destroy()}catch{}
+    peer=null;
+    $('code').value=novo;
+    room=novo;
+    $('roomLabel').textContent=novo;
+    show('Esse código já estava ocupado. Criando uma nova sala: '+novo);
+    setTimeout(()=>enter(novo,true),350);
+    return;
+   }
+   show(e.type==='peer-unavailable'?'Sala não encontrada.':e.type==='unavailable-id'?'Não foi possível reservar o código da sala.':'Erro de conexão: '+(e.type||'desconhecido'));
+  });
  }catch(e){console.error(e);show('Não foi possível conectar à sala.');leaveRoom(false)}
 }
 
